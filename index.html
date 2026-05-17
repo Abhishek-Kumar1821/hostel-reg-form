@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC Hostel Registration</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b3c66;
+}
+.container {
+    width: 90%;
+    max-width: 420px;
+    margin: 30px auto;
+    background: #f1f1f1;
+    padding: 20px;
+    border-radius: 12px;
+}
+.logo {
+    display: block;
+    margin: auto;
+    width: 120px;
+    border-radius: 10px;
+    border: 2px solid #333;
+}
+h2 {
+    text-align: center;
+    margin: 15px 0;
+}
+h1{
+    text-align: center;
+    margin: 15px 0;
+    color: brown;
+}
+input, select, textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 2px solid #333;
+    font-size: 15px;
+}
+textarea { resize: none; }
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+button:hover { background: #388e3c; }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <img src="logo.png" class="logo">
+    <h2>DC Hostel Hajipur <br> <h1> Registration Form </h1></h2>
+    
+
+    <form id="regform">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="text" name="father" placeholder="Father Name" required>
+        <input type="number" name="mobile" placeholder="Mobile Number" required>
+        <input type="text" name="college" placeholder="College Name" required>
+
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>BCA</option>
+            <option>MCA</option>
+            <option>B.Tech</option>
+            <option>Other</option>
+        </select>
+
+        <select name="semester" required>
+            <option value="">Select Semester</option>
+            <option>1st</option>
+            <option>2nd</option>
+            <option>3rd</option>
+            <option>4th</option>
+            <option>5th</option>
+            <option>6th</option>
+        </select>
+
+        <input type="text" name="address" placeholder="Permanent Address" required>
+
+        <select name="room" required>
+            <option value="">Room Type</option>
+            <option>Single</option>
+            <option>Double</option>
+        </select>
+
+        <input type="text" name="guardian" placeholder="Guardian Contact Number" required>
+        <textarea name="note" placeholder="Any Note"></textarea>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxsKJ_p4w9U5T9Euw8tbeC5qVKZDOgV2gMPXhqXSwDT3WAYTVoPkds_inHYN_F5l2dM/exec";
+
+
+document.getElementById("regform").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(this);
+  const urlEncoded = new URLSearchParams(formData).toString();
+
+  const btn = this.querySelector("button");
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: urlEncoded
+  })
+  .then(() => {
+    alert("Registration Successful ✅");
+    document.getElementById("regform").reset(); // ✅ ID match
+  })
+  .catch(() => {
+    alert("Network Error ❌ Please try again.");
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.textContent = "Register";
+  });
+});
+</script>
+
+</body>
+</html>
